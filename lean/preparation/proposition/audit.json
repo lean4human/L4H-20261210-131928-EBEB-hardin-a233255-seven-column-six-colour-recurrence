@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height one gives a seven-cell row. The count takes positive natural arguments.",
+      "clause": "literal-count",
+      "conclusion": "Taking the cardinality of the filter counts each legal function once.",
+      "definitions": "The domain is Fin h.val × Fin 7 and the codomain is Fin 6, matching the zero-based ranges.",
+      "dependencies": "Mathlib supplies the finite function type and cardinality. The filter uses classical decidability.",
+      "hypotheses": "The membership test applies all and only the stated legality conditions.",
+      "nonvacuity": "At any positive height, repeat the row 0, 1, 0, 1, 0, 1, 0 to give a legal function.",
+      "quantifiers": "Each positive height fixes a finite function type. The filter tests each member.",
+      "scope_and_credit": "Hardin defines the arrays in NAME. The fixed archive specifies the individual-function count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The anchor applies in the first and only row when the height is one.",
+      "clause": "top-left-anchor",
+      "conclusion": "The equality A (i, 0) = 0 is precisely the source and translation formula f(0,0)=0.",
+      "definitions": "The witness i with i.val = 0 identifies the top row. Column zero identifies its first entry.",
+      "dependencies": "The anchor is the first conjunct of hardinA233255Legal, the predicate used to filter the functions.",
+      "hypotheses": "Positive height ensures that row zero exists and is unique.",
+      "nonvacuity": "A row alternating zero and one starts at zero and satisfies the anchor.",
+      "quantifiers": "Every counted function must satisfy the anchor at the row of index zero.",
+      "scope_and_credit": "The top-left-zero requirement is explicit in Hardin’s OEIS NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one only horizontal bonds apply. The column parameter ranges from zero through five.",
+      "clause": "horizontal-and-antidiagonal-bonds",
+      "conclusion": "Ordinary addition of the natural values agrees with integer addition on the palette, so excluding sum five excludes complementary values.",
+      "definitions": "castSucc and succ give j and j+1. The row successor is used at the lower-left endpoint.",
+      "dependencies": "Fin bounds determine the open-rectangle endpoints and .val supplies their natural values.",
+      "hypotheses": "Both endpoints are in bounds. Each bond tests both inequality and the sum condition.",
+      "nonvacuity": "The repeated alternating row gives distinct endpoints with sum one in both tested directions.",
+      "quantifiers": "The horizontal tests apply to all rows. Antidiagonal tests apply to all rows with an in-bounds successor.",
+      "scope_and_credit": "Hardin NAME excludes equal and complementary values at horizontal and antidiagonal neighbours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no earlier witness for the first cell. An absent trigger colour makes its implication vacuous.",
+      "clause": "strict-row-major-order",
+      "conclusion": "Every qualifying occurrence has its earlier witness, so the precedence is strict and row-major.",
+      "definitions": "hardinA233255Prior orders cells by an earlier row or a strictly earlier column within the same row.",
+      "dependencies": "The implications call hardinA233255Prior for the specified colours and each witness is itself in bounds.",
+      "hypotheses": "Colours 2, 3 and 4 require earlier colour 1. Colour 3 additionally requires earlier colour 2.",
+      "nonvacuity": "The repeated alternating row uses only zero and one, so it satisfies both precedence rules.",
+      "quantifiers": "The implications run over all cells. Each applicable colour requirement has an earlier witness.",
+      "scope_and_credit": "Hardin NAME supplies the two colour-order clauses, and the archive states them per occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has no downward bond. The last column has no horizontal successor inside the rectangle.",
+      "clause": "open-rectangle",
+      "conclusion": "The two adjacency quantifiers impose no separate tests on vertical, main-diagonal or wraparound pairs.",
+      "definitions": "Vertical pairs share a column. Main-diagonal pairs run from upper left to lower right. Wraparound crosses an edge.",
+      "dependencies": "The column index Fin 6 and the proof of the next-row inequality delimit the bond shapes.",
+      "hypotheses": "The Fin column bounds and the proof for a successor row keep both endpoints inside the rectangle.",
+      "nonvacuity": "In the repeated alternating-row witness, vertical neighbours can have equal values.",
+      "quantifiers": "Neighbour tests quantify consecutive columns within a row and upper-right to lower-left neighbours in consecutive rows.",
+      "scope_and_credit": "Hardin NAME specifies the two tested directions, and the archived explication states the open boundaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is n=6 and its earliest predecessor is height one.",
+      "clause": "positive-predecessor-domain",
+      "conclusion": "At every admissible n the count heights are positive including the fifth predecessor.",
+      "definitions": "The height n and the five heights n minus lags one through five are count arguments.",
+      "dependencies": "Lean uses the bound to construct positive natural arguments for all six counts.",
+      "hypotheses": "The source offset is positive. The preregistration interprets the formula at indices with all five predecessors positive.",
+      "nonvacuity": "The bound has a witness at n=6 and holds at all larger natural indices.",
+      "quantifiers": "Every natural n with a witness of 6 ≤ n is included.",
+      "scope_and_credit": "OEIS gives the offset 1,1. The explicit recurrence onset is credited to the preregistration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=6 the identity uses heights one through six without an extension to height zero.",
+      "clause": "integer-recurrence",
+      "conclusion": "The signed coefficients at lags one through five are +5504, -6438912, +2774532096, -478351982592 and +27831388078080.",
+      "definitions": "Each a(h) is the cardinality of the same literal family at height h, cast to an integer.",
+      "dependencies": "Mathlib supplies integer arithmetic. The proposed proof identifies the counts and applies the fixed upstream result.",
+      "hypotheses": "All five predecessors use the same legal-array definition as the current height.",
+      "nonvacuity": "All six counts exist at n=6, and legal functions exist at each of the six heights.",
+      "quantifiers": "The identity is universal over all natural n at least six.",
+      "scope_and_credit": "Hardin supplies the empirical recurrence. The later fixed TrureTuring declaration proves the positive-height form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69a744d5c26a3774d29a9949e0a1be197df88e5d35f4936bd3126d56d594e288",
+  "repository": "lean4human/L4H-20261210-131928-EBEB-hardin-a233255-seven-column-six-colour-recurrence",
+  "reviewer_operation": "site-review-hquiv9KR1KdPDDJ6_3HnkdKbVTNkKjO9e0p38PGxtLI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit compares OEIS NAME, OFFSET and FORMULA with the fixed archive, the decoded English and Chinese publication fields, and the frozen README and Lean target. The exact anchors cover the finite function count, anchor, two adjacency directions, strict colour order, positive-predecessor domain and entire signed integer equality.",
+  "source_digest": "82a117dbef6ff883564435828b6f8958be4b8877d3d5cbb9fd785a0f41a9a6fa",
+  "target_id": "proposition"
+}

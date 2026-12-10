@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Colours may be absent. Each function is counted once.",
+      "id": "literal-count",
+      "lean_fragment": "noncomputable def hardinA233255Count (h : ℕ+) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin h.val × Fin 7 → Fin 6 => hardinA233255Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $h$, let $a(h)$ count the functions $f\\colon\\{0,\\ldots,h-1\\}\\times\\{0,\\ldots,6\\}\\to\\{0,\\ldots,5\\}$ with $f(0,0)=0$ that satisfy both rules:",
+      "id": "top-left-anchor",
+      "lean_fragment": "(∃ i : Fin h, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The values at the two ends of every horizontal pair $(i,j),(i,j+1)$ and every antidiagonal pair $(i,j+1),(i+1,j)$ inside the rectangle are distinct and have integer sum different from $5$.",
+      "id": "horizontal-and-antidiagonal-bonds",
+      "lean_fragment": "(∀ (i : Fin h) (j : Fin 6),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin h) (hi : i.val + 1 < h) (j : Fin 6),\n    A (i, j.succ) ≠ A (⟨i.val + 1, hi⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, hi⟩, j.castSucc)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. In row-major order, every occurrence of $2$, $3$ or $4$ has a strictly earlier $1$, and every occurrence of $3$ has a strictly earlier $2$.",
+      "id": "strict-row-major-order",
+      "lean_fragment": "(∀ (i : Fin h) (j : Fin 7),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardinA233255Prior A i j 1) ∧\n    (A (i, j) = 3 → hardinA233255Prior A i j 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertical, main-diagonal and wraparound pairs are unrestricted.",
+      "id": "open-rectangle",
+      "lean_fragment": "(∀ (i : Fin h) (j : Fin 6),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin h) (hi : i.val + 1 < h) (j : Fin 6),\n    A (i, j.succ) ≠ A (⟨i.val + 1, hi⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, hi⟩, j.castSucc)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The preregistered interpretation takes all $n\\ge 6$, precisely the indices for which the five predecessor heights are positive. The empirical formula gives no explicit starting index, and the sequence here is defined only at positive heights.",
+      "id": "positive-predecessor-domain",
+      "lean_fragment": "∀ (n : ℕ) (hn : 6 ≤ n),\n    (hardinA233255Count ⟨n, by omega⟩ : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following identity in $\\mathbb Z$ valid for every natural number $n\\ge 6$?\n\n$$\n\\begin{aligned}\na(n)={}&5504a(n-1)-6438912a(n-2)+2774532096a(n-3)\\\\\n      &-478351982592a(n-4)+27831388078080a(n-5).\n\\end{aligned}\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 6 ≤ n),\n    (hardinA233255Count ⟨n, by omega⟩ : ℤ) =\n      5504 * (hardinA233255Count ⟨n - 1, by omega⟩ : ℤ) -\n      6438912 * (hardinA233255Count ⟨n - 2, by omega⟩ : ℤ) +\n      2774532096 * (hardinA233255Count ⟨n - 3, by omega⟩ : ℤ) -\n      478351982592 * (hardinA233255Count ⟨n - 4, by omega⟩ : ℤ) +\n      27831388078080 * (hardinA233255Count ⟨n - 5, by omega⟩ : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88025a3e1030a63095635aca73e0972fd77c0515",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target counts the individual seven-column functions obeying the anchor, both adjacency exclusions and the row-major colour priorities. It asks for the signed identity over the integers wherever the five predecessor heights are positive.",
+      "credit": "R. H. Hardin supplies the array definition and empirical formula. TrureTuring supplies the all-positive-predecessors interpretation and a formal proof at the fixed revision.",
+      "motivation": "Hardin’s OEIS A233255 proposes an empirical five-step recurrence. The identity would determine the array counts from their first five values.",
+      "statement": "For each positive integer $h$, let $a(h)$ count the functions $f\\colon\\{0,\\ldots,h-1\\}\\times\\{0,\\ldots,6\\}\\to\\{0,\\ldots,5\\}$ with $f(0,0)=0$ that satisfy both rules:\n\n1. The values at the two ends of every horizontal pair $(i,j),(i,j+1)$ and every antidiagonal pair $(i,j+1),(i+1,j)$ inside the rectangle are distinct and have integer sum different from $5$.\n2. In row-major order, every occurrence of $2$, $3$ or $4$ has a strictly earlier $1$, and every occurrence of $3$ has a strictly earlier $2$.\n\nIs the following identity in $\\mathbb Z$ valid for every natural number $n\\ge 6$?\n\n$$\n\\begin{aligned}\na(n)={}&5504a(n-1)-6438912a(n-2)+2774532096a(n-3)\\\\\n      &-478351982592a(n-4)+27831388078080a(n-5).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A233255 recurrence for seven-column six-colour arrays"
+    },
+    "zh": {
+      "contribution": "冻结目标逐个计数满足左上角、两种相邻约束和逐行颜色顺序的七列函数，并询问五个前项高度均为正时带符号的整数递推是否成立。",
+      "credit": "OEIS A233255 将原条目及经验公式归于 R. H. Hardin。TrureTuring 预登记了起算范围，并在固定版本中给出该范围的形式化证明。",
+      "motivation": "Hardin 的 OEIS A233255 给出受限数组计数的五步经验递推。若整数等式在指定范围内成立，前五个计数便确定整个正高度数列。",
+      "statement": "对每个正整数 $h$，令 $a(h)$ 为满足 $f(0,0)=0$ 以及下列两条规则的函数 $f\\colon\\{0,\\ldots,h-1\\}\\times\\{0,\\ldots,6\\}\\to\\{0,\\ldots,5\\}$ 的个数。\n\n1. 矩形内每对水平相邻格 $(i,j),(i,j+1)$ 和每对反对角相邻格 $(i,j+1),(i+1,j)$ 的取值互异，且两值的整数和不等于 $5$。\n2. 按逐行顺序（先从上到下排各行，再从左到右排同行各格），每个 $2$、$3$ 或 $4$ 之前都出现过 $1$，而每个 $3$ 之前还出现过 $2$。\n\n问下列等式对每个自然数 $n\\ge 6$ 是否都在 $\\mathbb Z$ 中成立？\n\n$$\n\\begin{aligned}\na(n)={}&5504a(n-1)-6438912a(n-2)+2774532096a(n-3)\\\\\n      &-478351982592a(n-4)+27831388078080a(n-5).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A233255 七列六色数组递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131928-EBEB-hardin-a233255-seven-column-six-colour-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n=6 the earliest predecessor is height one. Every counted height has a top-left cell and the height-one rectangle has no antidiagonal bonds.",
+    "correspondence": {
+      "conclusion": "The recurrence uses the same literal count on both sides and requires the signed integer equality for every allowed index.",
+      "correspondence": "The accepted Chinese and English formulas and frozen Lean agree on the domains, bond coordinates, triggered earlier colours, integer arithmetic, and all five ordered signed coefficients.",
+      "definitions": "The Lean filter encodes the top-left anchor, same-row and antidiagonal bonds, and strict row-major precedence on the finite function type.",
+      "hypotheses": "The count has positive height and the proposition ranges over natural n at least six. Adjacency and colour-order requirements are conditions on each counted function.",
+      "reviewer": "site-review-hquiv9KR1KdPDDJ6_3HnkdKbVTNkKjO9e0p38PGxtLI",
+      "scope": "The target is the width-seven recurrence. Cyclic-span minimality, scalar minimality and other widths are separate questions in the fixed archive.",
+      "source_statement": "OEIS A233255 NAME defines the arrays, OFFSET gives 1,1, and FORMULA labels the signed five-step recurrence empirical. The fixed archive records the positive-predecessor interpretation."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proposed proof identifies the count with HardinA233255PairTransfer.a and applies HardinA233255Recurrence.result.",
+    "domains": "The count ranges over positive natural heights, Fin h.val × Fin 7 and Fin 6. The index n is natural and the displayed equation uses integers.",
+    "nonvacuity": "At any positive height, repeat the row 0, 1, 0, 1, 0, 1, 0. Each tested pair differs with sum one and no colour-order trigger occurs.",
+    "preparer": "site-publication-88025a3e1030a63095635aca73e0972fd77c0515",
+    "reviewer": "site-review-hquiv9KR1KdPDDJ6_3HnkdKbVTNkKjO9e0p38PGxtLI",
+    "source_sha256": "82a117dbef6ff883564435828b6f8958be4b8877d3d5cbb9fd785a0f41a9a6fa",
+    "target_digest": "eacbe9a69b29ac6d40d284e902d45ec544b14a196dd87f677ed3210e961f4d39"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233255, revision 9 (September 2, 2024), FORMULA beginning “Empirical: a(n) = 5504”, with NAME and OFFSET.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited in OEIS A233255. The fixed TrureTuring theorem HardinA233255Recurrence.result proves the displayed identity for the literal count at every n ≥ 6, as registered in Blueprint Theorem 1.3.",
+    "revision": "88025a3e1030a63095635aca73e0972fd77c0515",
+    "sha256": "82a117dbef6ff883564435828b6f8958be4b8877d3d5cbb9fd785a0f41a9a6fa"
+  },
+  "source_digest": "82a117dbef6ff883564435828b6f8958be4b8877d3d5cbb9fd785a0f41a9a6fa",
+  "sources": {
+    "README.md": {
+      "sha256": "82a117dbef6ff883564435828b6f8958be4b8877d3d5cbb9fd785a0f41a9a6fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hardinA233255Prior {h : ℕ} (A : Fin h × Fin 7 → Fin 6)\n    (i : Fin h) (j : Fin 7) (d : Fin 6) : Prop :=\n  ∃ (r : Fin h) (k : Fin 7), (r < i ∨ r = i ∧ k < j) ∧ A (r, k) = d\n\ndef hardinA233255Legal {h : ℕ} (A : Fin h × Fin 7 → Fin 6) : Prop :=\n  (∃ i : Fin h, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin h) (j : Fin 6),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin h) (hi : i.val + 1 < h) (j : Fin 6),\n    A (i, j.succ) ≠ A (⟨i.val + 1, hi⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, hi⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin h) (j : Fin 7),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardinA233255Prior A i j 1) ∧\n    (A (i, j) = 3 → hardinA233255Prior A i j 2))\n\nnoncomputable def hardinA233255Count (h : ℕ+) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin h.val × Fin 7 → Fin 6 => hardinA233255Legal A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 6 ≤ n),\n    (hardinA233255Count ⟨n, by omega⟩ : ℤ) =\n      5504 * (hardinA233255Count ⟨n - 1, by omega⟩ : ℤ) -\n      6438912 * (hardinA233255Count ⟨n - 2, by omega⟩ : ℤ) +\n      2774532096 * (hardinA233255Count ⟨n - 3, by omega⟩ : ℤ) -\n      478351982592 * (hardinA233255Count ⟨n - 4, by omega⟩ : ℤ) +\n      27831388078080 * (hardinA233255Count ⟨n - 5, by omega⟩ : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "eacbe9a69b29ac6d40d284e902d45ec544b14a196dd87f677ed3210e961f4d39"
+  },
+  "target_id": "proposition"
+}

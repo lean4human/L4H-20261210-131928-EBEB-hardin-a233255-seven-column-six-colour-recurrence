@@ -24,6 +24,30 @@
           "value": "若递推成立，就可由前五个计数确定所有正高度的七列数组计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=6 the earliest predecessor is height one. Every counted height has a top-left cell and the height-one rectangle has no antidiagonal bonds.",
+        "correspondence": {
+          "conclusion": "The recurrence uses the same literal count on both sides and requires the signed integer equality for every allowed index.",
+          "correspondence": "The accepted Chinese and English formulas and frozen Lean agree on the domains, bond coordinates, triggered earlier colours, integer arithmetic, and all five ordered signed coefficients.",
+          "definitions": "The Lean filter encodes the top-left anchor, same-row and antidiagonal bonds, and strict row-major precedence on the finite function type.",
+          "hypotheses": "The count has positive height and the proposition ranges over natural n at least six. Adjacency and colour-order requirements are conditions on each counted function.",
+          "reviewer": "site-review-hquiv9KR1KdPDDJ6_3HnkdKbVTNkKjO9e0p38PGxtLI",
+          "scope": "The target is the width-seven recurrence. Cyclic-span minimality, scalar minimality and other widths are separate questions in the fixed archive.",
+          "source_statement": "OEIS A233255 NAME defines the arrays, OFFSET gives 1,1, and FORMULA labels the signed five-step recurrence empirical. The fixed archive records the positive-predecessor interpretation."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proposed proof identifies the count with HardinA233255PairTransfer.a and applies HardinA233255Recurrence.result.",
+        "domains": "The count ranges over positive natural heights, Fin h.val × Fin 7 and Fin 6. The index n is natural and the displayed equation uses integers.",
+        "evidence": {
+          "audit_sha256": "37954c3681822b68241bf701e2f3f232c23ce6fa4f47ac6dbde3648f4b4e322b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69a744d5c26a3774d29a9949e0a1be197df88e5d35f4936bd3126d56d594e288"
+        },
+        "nonvacuity": "At any positive height, repeat the row 0, 1, 0, 1, 0, 1, 0. Each tested pair differs with sum one and no colour-order trigger occurs.",
+        "preparer": "site-publication-88025a3e1030a63095635aca73e0972fd77c0515",
+        "reviewer": "site-review-hquiv9KR1KdPDDJ6_3HnkdKbVTNkKjO9e0p38PGxtLI",
+        "source_sha256": "82a117dbef6ff883564435828b6f8958be4b8877d3d5cbb9fd785a0f41a9a6fa",
+        "target_digest": "eacbe9a69b29ac6d40d284e902d45ec544b14a196dd87f677ed3210e961f4d39"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "88025a3e1030a63095635aca73e0972fd77c0515",
         "sha256": "82a117dbef6ff883564435828b6f8958be4b8877d3d5cbb9fd785a0f41a9a6fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eacbe9a69b29ac6d40d284e902d45ec544b14a196dd87f677ed3210e961f4d39"
     }
   }
