@@ -23,4 +23,10 @@ private theorem hardinA233255Count_eq (h : ℕ+) :
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
   intro n hn
-  simpa only [hardinA233255Count_eq] using HardinA233255Recurrence.result n hn
+  rw [hardinA233255Count_eq ⟨n, by omega⟩,
+    hardinA233255Count_eq ⟨n - 1, by omega⟩,
+    hardinA233255Count_eq ⟨n - 2, by omega⟩,
+    hardinA233255Count_eq ⟨n - 3, by omega⟩,
+    hardinA233255Count_eq ⟨n - 4, by omega⟩,
+    hardinA233255Count_eq ⟨n - 5, by omega⟩]
+  exact HardinA233255Recurrence.result n hn
